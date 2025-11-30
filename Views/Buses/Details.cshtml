@@ -1,0 +1,12 @@
+@model Superjet.Models.Bus
+@{
+    ViewData["Title"] = "Bus Details";
+}
+<h2>Bus Details</h2>
+<dl class="row">
+    <dt class="col-sm-3">License</dt><dd class="col-sm-9">@Model.LicensePlate</dd>
+    <dt class="col-sm-3">Model</dt><dd class="col-sm-9">@Model.Model</dd>
+    <dt class="col-sm-3">Capacity</dt><dd class="col-sm-9">@Model.Capacity</dd>
+    <dt class="col-sm-3">Route</dt><dd class="col-sm-9">@Model.BusRoute?.RouteCode</dd>
+</dl>
+<p><a class="btn btn-secondary" href="/Buses">Back</a></p>

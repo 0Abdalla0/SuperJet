@@ -1,0 +1,24 @@
+@model IEnumerable<Superjet.Models.Bus>
+@{
+    ViewData["Title"] = "Buses";
+}
+<h2>Buses</h2>
+<p><a class="btn btn-success" href="/Buses/Create">Create New</a></p>
+<table class="table">
+<thead><tr><th>Plate</th><th>Model</th><th>Capacity</th><th>Route</th><th></th></tr></thead>
+<tbody>
+@foreach(var b in Model){
+<tr>
+<td>@b.LicensePlate</td>
+<td>@b.Model</td>
+<td>@b.Capacity</td>
+<td>@b.BusRoute?.RouteCode</td>
+<td>
+    <a class="btn btn-sm btn-primary" href="/Buses/Details/@b.Id">Details</a>
+    <a class="btn btn-sm btn-warning" href="/Buses/Edit/@b.Id">Edit</a>
+    <a class="btn btn-sm btn-danger" href="/Buses/Delete/@b.Id">Delete</a>
+</td>
+</tr>
+}
+</tbody>
+</table>

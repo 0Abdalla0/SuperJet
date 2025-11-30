@@ -1,0 +1,234 @@
+/* ============================================================
+   SUPERJET PREMIUM THEME
+   Clean • Modern • Professional • Airline/Travel Identity
+============================================================ */
+
+/* ----------- COLOR SYSTEM --------------------------------- */
+:root {
+    --superjet-blue: #003c8f;
+    --superjet-blue-light: #005bca;
+    --superjet-gold: #f5b300;
+    --superjet-text: #2a2a2a;
+    --superjet-bg: #f4f6fa;
+    --superjet-white: #ffffff;
+    --superjet-gray: #8a8a8a;
+    --radius: 10px;
+}
+
+/* ----------- GLOBAL STYLES -------------------------------- */
+body {
+    background: var(--superjet-bg);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--superjet-text);
+    margin: 0;
+}
+
+/* Smooth transitions everywhere */
+* {
+    transition: 0.25s ease;
+}
+
+/* ----------- SIDEBAR -------------------------------------- */
+#sidebar {
+    width: 250px;
+    background: var(--superjet-white);
+    box-shadow: 2px 0px 15px rgba(0,0,0,0.08);
+    border-right: 3px solid var(--superjet-blue);
+    position: fixed;
+    height: 100vh;
+    z-index: 999;
+}
+
+    #sidebar .sidebar-header {
+        padding: 25px;
+        background: var(--superjet-blue);
+        color: var(--superjet-white);
+        text-align: center;
+    }
+
+        #sidebar .sidebar-header h4 {
+            margin-bottom: 3px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        #sidebar .sidebar-header small {
+            opacity: 0.8;
+            font-size: 13px;
+        }
+
+    #sidebar ul.components {
+        list-style: none;
+        padding: 20px 0;
+        margin: 0;
+    }
+
+        #sidebar ul.components li a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--superjet-text);
+            font-weight: 500;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            font-size: 15px;
+        }
+
+            #sidebar ul.components li a i {
+                width: 22px;
+            }
+
+            #sidebar ul.components li a:hover,
+            #sidebar ul.components li a.active {
+                background: rgba(0, 91, 202, 0.1);
+                color: var(--superjet-blue);
+                border-left-color: var(--superjet-gold);
+                font-weight: 600;
+            }
+
+/* ----------- PAGE CONTENT --------------------------------- */
+#page-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Animate margin when sidebar collapses */
+#wrapper.collapsed #page-content {
+    margin-left: 70px;
+}
+
+
+/* ----------- NAVBAR --------------------------------------- */
+.navbar {
+    background: var(--superjet-white) !important;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 20px;
+}
+
+    .navbar .btn {
+        border-radius: var(--radius);
+    }
+
+/* ----------- DASHBOARD CARDS ------------------------------ */
+.card {
+    border-radius: var(--radius);
+    border: none;
+    background: var(--superjet-white);
+    padding: 20px;
+    box-shadow: 0px 4px 18px rgba(0,0,0,0.08);
+}
+
+    .card h5 {
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .card h2 {
+        font-weight: bold;
+        color: var(--superjet-blue-light);
+    }
+
+/* ----------- TABLES ---------------------------------------- */
+.table {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--superjet-white);
+}
+
+    .table thead {
+        background: var(--superjet-blue);
+        color: var(--superjet-white);
+    }
+
+    .table tbody tr:hover {
+        background: #eef3ff;
+    }
+
+/* ----------- BUTTONS -------------------------------------- */
+.btn {
+    border-radius: var(--radius);
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--superjet-blue);
+    border-color: var(--superjet-blue);
+}
+
+    .btn-primary:hover {
+        background: var(--superjet-blue-light);
+    }
+
+.btn-warning {
+    background: var(--superjet-gold);
+    border-color: var(--superjet-gold);
+    color: #000;
+}
+
+.btn-danger {
+    background: #e53935;
+    border-color: #e53935;
+}
+
+.btn-success {
+    background: #2eb85c;
+    border-color: #2eb85c;
+}
+
+/* ----------- FORMS ---------------------------------------- */
+.form-control,
+.form-select {
+    border-radius: var(--radius);
+    border: 1px solid #ccd3dd;
+    padding: 10px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--superjet-blue);
+        box-shadow: 0 0 0 0.17rem rgba(0, 91, 202, 0.25);
+    }
+
+/* ----------- CHART CARD ----------------------------------- */
+.chart-card {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ----------- TOASTS (notifications) ------------------------ */
+.superjet-toast {
+    position: fixed;
+    right: 20px;
+    top: -80px;
+    background: var(--superjet-blue);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    opacity: 0;
+    z-index: 99999;
+}
+
+    .superjet-toast.show {
+        top: 20px;
+        opacity: 1;
+    }
+
+/* ----------- RESPONSIVE ----------------------------------- */
+@media (max-width: 992px) {
+    #sidebar {
+        position: fixed;
+        width: 220px;
+        height: 100vh;
+        left: -220px;
+    }
+
+    #wrapper.collapsed #sidebar {
+        left: 0;
+    }
+
+    #page-content {
+        margin-left: 0;
+    }
+}

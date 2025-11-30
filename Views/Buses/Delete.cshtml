@@ -1,0 +1,11 @@
+@model Superjet.Models.Bus
+@{
+    ViewData["Title"] = "Delete Bus";
+}
+<h2>Delete Bus</h2>
+<p>Are you sure you want to delete <strong>@Model.LicensePlate</strong>?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn btn-secondary" href="/Buses">Cancel</a>
+</form>

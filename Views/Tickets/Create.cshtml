@@ -1,0 +1,39 @@
+@model Superjet.Models.Ticket
+@{
+    ViewData["Title"] = "Issue Ticket";
+}
+<h2>Issue Ticket</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Route</label>
+        <select asp-for="BusRouteId" class="form-select"
+                asp-items="@(new SelectList(ViewBag.Routes, nameof(BusRoute.Id), nameof(BusRoute.RouteCode)))">
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Bus</label>
+        <select asp-for="BusId" class="form-select"
+                asp-items="@(new SelectList(ViewBag.Buses, nameof(Bus.Id), nameof(Bus.LicensePlate)))">
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Passenger</label>
+        <select asp-for="PassengerId" class="form-select"
+                asp-items="@(new SelectList(ViewBag.Passengers, nameof(Passenger.Id), nameof(Passenger.FullName)))">
+        </select>
+
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Travel Date</label>
+        <input asp-for="TravelDate" class="form-control" type="date" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Seat Number</label>
+        <input asp-for="SeatNumber" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+    <button class="btn btn-primary" type="submit">Issue</button>
+</form>
